@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Recipe page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: var(--attribution-color) }
+    :root{
+      --page-background: #f3e6d8;
+      --text-color: hsl(30, 10%, 34%);
+      --card-background: rgb(255, 255, 255);
+      --header-one-color: hsl(24, 5%, 18%);
+      --header-two-color: hsl(14, 45%, 36%);
+      --time-color: hsl(332, 51%, 32%);
+      --values-color: hsl(14, 45%, 36%);
+      --preparation-background: hsl(330, 100%, 98%);
+      --preparation-marker: hsl(332, 51%, 32%);
+      --marker-color:  hsl(14, 45%, 36%);
+      --border-color: hsl(30, 18%, 87%);
+      --attribution-color: hsl(228, 45%, 44%);
+      --image-brightness: brightness(100%);
+      --button-background: #EC6FAD;
+      --button-color: #000000;
+      --button-hover: hsla(330, 77%, 53%, 0.774);
+      --button-focus:rgb(53, 51, 52);
+    }
+    html[data-theme="dark"] {
+      --page-background: #331b02;
+      --text-color: #e6e3e3;
+      --card-background: hsl(0, 0%, 0%);
+      --header-one-color: hsl(16, 10%, 79%);
+      --header-two-color: hsl(14, 45%, 66%);
+      --time-color: hsl(324, 28%, 76%);
+      --values-color: #CB8A76;
+      --preparation-background: #460423;
+      --preparation-marker: #f30a7f;
+      --marker-color:  #CB8A76;
+      --border-color: hsla(30, 18%, 87%, 0.521);
+      --attribution-color: hsl(227, 85%, 62%);
+      --image-brightness: brightness(50%);
+      --button-background: #410c25;
+      --button-color: #C4C4C4;
+      --button-hover: hsl(331, 82%, 9%);
+      --button-focus:rgb(221, 204, 213);
+    }
+    
+    body{
+      background-color: var(--page-background);
+      font-family: Outfit, Arial, sans-serif;
+      color: var(--text-color);
+      line-height: 1.5;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+    main{
+      background-color: var(--card-background);
+      max-width: 690px;
+      padding: 40px;
+      border-radius: 20px;
+      margin: 96px auto;
+      transition: background-color 0.5s ease;
+    }
+    img{
+      width: 100%;
+      height: 300px;
+      filter: var(--image-brightness);
+      object-fit: cover;
+      border-radius: 20px;
+    }
+    h1{
+      color: var(--header-one-color);
+      font-size: 40px;
+      font-weight: 400;
+      font-family: "Young serif", Arial, sans-serif;
+      transition: color 0.5s ease;
+    }
+    h2{
+      color: var(--header-two-color);
+      font-size: 28px;
+      font-weight: 400;
+      font-family: "Young serif", Arial, sans-serif;
+      transition: color 0.5s ease;
+    }
+    #time{
+      color: var(--time-color);
+      font-family: Outfit, Arial, sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      transition: color 0.5s ease;
+    }
+    .values{
+      color: var(--values-color);
+      font-weight: bold;
+      transition: color 0.5s ease;
+    }
+    .preparation{
+      background-color: var(--preparation-background);
+      padding: 20px;
+      margin-top: 30px;
+      border-radius: 10px;
+      transition: background-color 0.5s ease;
+    }
+    .preparation ::marker{
+      color: var(--preparation-marker);
+      transition: color 0.5s ease;
+    }
+    ::marker{
+      color: var(--marker-color);
+      transition: color 0.5s ease;
+    }
+    ul, ol{
+      padding-left: 18px;
+    }
+    li{
+      padding: 5px;
+      margin: 5px;
+    }
+    table{
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .one, .two, .three{
+      border-bottom: solid 1px var(--border-color);
+      transition: border 0.5s ease;
+    }
+    td{
+      padding: 7px;
+    }
+    hr{
+      border: 1px solid var(--border-color);
+      transition: border 0.5s ease;
+    }
+    #btn-container{
+      width: 100%;
+    }
+    #button{
+      background-color: var(--button-background);
+      border: none;
+      color: var(--button-color);
+      padding: 10px;
+      width: 100%;
+      font-family: inherit;
+      border-radius: 10px;
+      margin: 0 0 10px 0;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+    #button:hover{
+      background-color: var(--button-hover);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--button-focus);
+    }
+
+    @media (max-width: 600px){
+      body{
+        margin: 0;
+        background-color: var(--card-background);
+        transition: background-color 0.5s ease;
+      }
+      main{
+        margin: 0;
+        border-radius: 0;
+        padding: 0;
+      }
+      h1{
+        font-size: 32px;
+      }
+      img{
+        padding: 0;
+        margin: 0;
+        object-fit: cover;
+        height: 200px;
+        border-radius: 0;
+      }
+      .cards{
+        margin: 30px;
+      }
+      #button{
+        padding: 10px;
+        width: 100%;
+        font-family: Outfit;
+        border-radius: 0;
+        margin: 0;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="btn-container"><button type="button" id="button">Switch to dark mode</button></div>
+    <!-- When the button is tapped, if the page is dark, make it light; otherwise make it dark -->
+    <img alt="A plate of an Omelette" src="./assets/images/image-omelette.jpeg">
+
+    <div class="cards">
+      <h1>Simple Omelette Recipe</h1>
+    
+      <p>An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked 
+      to perfection, optionally filled with your choice of cheese, vegetables, or meats.</p>
+    </div>
+    
+    <div class="preparation cards">
+      <h2 id="time">Preparation time</h2>
+      <ul>
+        <li><strong>Total:</strong> Approximately 10 minutes</li>
+        <li><strong>Preparation:</strong> 5 minutes</li>
+        <li><strong>Cooking:</strong> 5 minutes</li>
+      </ul>
+    </div>
+
+    <div class="cards">
+      <h2>Ingredients</h2>
+    
+      <ul>
+        <li>2-3 large eggs</li>
+        <li>Salt, to taste</li>
+        <li>Pepper, to taste</li>
+        <li>1 tablespoon of butter or oil</li>
+        <li>Optional fillings: cheese, diced vegetables, cooked meats, herbs</li>
+      </ul>
+      <hr>
+    </div>
+      
+    
+    
+    <div class="cards">
+      <h2>Instructions</h2>
+    
+      <ol>
+        <li><strong>Beat the eggs:</strong> In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. You can add a tablespoon of water or milk for a fluffier texture.</li>
+        <li><strong>Heat the pan:</strong> Place a non-stick frying pan over medium heat and add butter or oil.</li>
+        <li><strong>Cook the omelette:</strong> Once the butter is melted and bubbling, pour in the eggs. Tilt the pan to ensure the eggs evenly coat the surface.</li>
+        <li><strong>Add fillings (optional):</strong> When the eggs begin to set at the edges but are still slightly runny in the middle, sprinkle your chosen fillings over one half of the omelette.</li>
+        <li><strong>Fold and serve:</strong> As the omelette continues to cook, carefully lift one edge and fold it over the fillings. Let it cook for another minute, then slide it onto a plate.</li>
+        <li><strong>Enjoy:</strong> Serve hot, with additional salt and pepper if needed.</li>
+      </ol>
+      <hr>
+    </div>
+
+    
+
+    <div class="cards">
+      <h2>Nutrition</h2>
+    
+      <p>The table below shows nutritional values per serving without the additional fillings.</p>
+    
+      <table>      
+        <tbody>
+          <tr class="row one">
+            <td>Calories</td>
+            <td class="values">277kcal</td>
+          </tr>
+          
+          <tr class="row two">
+            <td>Carbs</td>
+            <td class="values">0g</td>
+          </tr>
+          
+          <tr class="row three">
+            <td>Protein</td>
+            <td class="values">20g</td>
+          </tr>
+    
+          <tr class="row four">
+            <td>Fat</td>
+            <td class="values">22g</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Isaac Oluwafemi</a>.
+  </footer>
+
+  <script>
+     const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+
+      if (savedTheme === 'dark') {
+        document.getElementById('button').innerHTML = 'Switch to light mode';
+      } else {
+        document.getElementById('button').innerHTML = 'Switch to dark mode';
+      }
+    }
+    document.getElementById('button').addEventListener('click', toggleDarkMode);
+
+    function toggleDarkMode() {
+      const htmlElement = document.documentElement;
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const buttonValue = document.getElementById('button');
+
+      if (currentTheme === 'dark') {
+        htmlElement.setAttribute('data-theme', 'light');
+        buttonValue.innerHTML = 'Switch to dark mode';
+        localStorage.setItem('theme', 'light');
+
+      } else {
+        htmlElement.setAttribute('data-theme', 'dark');
+        buttonValue.innerHTML = 'Switch to light mode';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+  </script>
+</body>
+</html>
